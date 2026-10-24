@@ -25,6 +25,7 @@ import { useWindowDimensions } from '../../Utilities/windowDimension';
 import { MenuItem } from '@mui/material';
 import AutomaticState from '../../Components/State/automatic';
 import { getAutomaticModeData } from '../../Services/read/getAutomaticModeData';
+import { printMessage } from '../../Services/control/printMessage';
 import Toggle from '../../Components/Buttons/toggle';
 import { Formik } from 'formik';
 import Spinner from '../../Spinner';
@@ -183,6 +184,23 @@ const Control = () => {
     }
   }
 
+  const handlePrintingMessage = async (credentials, setSubmitting) => {
+    setMessage('');
+    try {
+      const result = await printMessage(credentials, cookies.accessToken);
+      if (result.data) {
+        setMessage('Message is being printed!')
+      }
+      setSubmitting(false);
+    } catch (error) {
+      if (error.message) {
+        setMessage(error.message);
+      }
+      console.log(error);
+      setSubmitting(false);
+    }
+  }
+
   return (
     <div>
       {isMobile &&
@@ -211,7 +229,7 @@ const Control = () => {
                       return errors;
                     }}
                     onSubmit={(values, { setSubmitting }) => {
-                      handleSendingMessage({message: values.messageToSend.toLowerCase()}, setSubmitting)
+                      handlePrintingMessage({message: values.messageToSend.toLowerCase()}, setSubmitting)
                     }}
                   >
                     {({
@@ -235,7 +253,7 @@ const Control = () => {
                               <label
                                 className='label'
                               >
-                                Send a message NOW
+                                Print a message
                               </label>
                               <input
                                 type="text"
@@ -250,7 +268,7 @@ const Control = () => {
                               </h6>
                             </div>
                             <button type="submit" disabled={isSubmitting} className='SubmitMessageToSendNow'>
-                              Broadcast message
+                              Print
                             </button>
                           </>
                         }
@@ -304,6 +322,64 @@ const Control = () => {
                       {outsideHumi}%
                     </div>
                   </div>
+                </div>
+                <div className='Formik' style={{marginTop: 32}}>
+                  <Formik
+                    initialValues={{ messageToSend: '' }}
+                    validate={values => {
+                      const errors = {};
+                      if (!values.messageToSend) {
+                        errors.messageToSend = 'Required';
+                      }
+                      return errors;
+                    }}
+                    onSubmit={(values, { setSubmitting }) => {
+                      handleSendingMessage({message: values.messageToSend.toLowerCase()}, setSubmitting)
+                    }}
+                  >
+                    {({
+                      values,
+                      errors,
+                      touched,
+                      handleChange,
+                      handleBlur,
+                      handleSubmit,
+                      isSubmitting,
+                    }) => (
+                      <form onSubmit={handleSubmit} className='MessageToSendNowForm'>
+                        {isSubmitting && 
+                          <div className='Loading'>
+                            <Spinner/>
+                          </div>
+                        }
+                        {!isSubmitting && 
+                          <>
+                            <div className='MessageToSendNowInput'>
+                              <label
+                                className='label'
+                              >
+                                Broadcast a message NOW
+                              </label>
+                              <input
+                                type="text"
+                                name="messageToSend"
+                                onChange={handleChange}
+                                onBlur={handleBlur}
+                                value={values.messageToSend}
+                                className='messageToSend'
+                              />
+                              <h6>
+                                {message || ' '}
+                              </h6>
+                            </div>
+                            <button type="submit" disabled={isSubmitting} className='SubmitMessageToSendNow'>
+                              Broadcast message
+                            </button>
+                          </>
+                        }
+                      </form>
+                    )}
+                  </Formik>
                 </div>
                 <User/>
               </div>
@@ -423,6 +499,64 @@ const Control = () => {
                   <RiSettings4Line />
                 </button>
               </div>
+              <div className='Formik'>
+                <Formik
+                  initialValues={{ messageToSend: '' }}
+                  validate={values => {
+                    const errors = {};
+                    if (!values.messageToSend) {
+                      errors.messageToSend = 'Required';
+                    }
+                    return errors;
+                  }}
+                  onSubmit={(values, { setSubmitting }) => {
+                    handlePrintingMessage({message: values.messageToSend.toLowerCase()}, setSubmitting)
+                  }}
+                >
+                  {({
+                    values,
+                    errors,
+                    touched,
+                    handleChange,
+                    handleBlur,
+                    handleSubmit,
+                    isSubmitting,
+                  }) => (
+                    <form onSubmit={handleSubmit} className='MessageToSendNowForm'>
+                      {isSubmitting && 
+                        <div className='Loading'>
+                          <Spinner/>
+                        </div>
+                      }
+                      {!isSubmitting && 
+                        <>
+                          <div className='MessageToSendNowInput'>
+                            <label
+                              className='label'
+                            >
+                              Print a message
+                            </label>
+                            <input
+                              type="text"
+                              name="messageToSend"
+                              onChange={handleChange}
+                              onBlur={handleBlur}
+                              value={values.messageToSend}
+                              className='messageToSend'
+                            />
+                            <h6>
+                              {message || ' '}
+                            </h6>
+                          </div>
+                          <button type="submit" disabled={isSubmitting} className='SubmitMessageToSendNow'>
+                            Print
+                          </button>
+                        </>
+                      }
+                    </form>
+                  )}
+                </Formik>
+              </div>
               <div style={{display: 'flex'}}>
                 <Toggle
                   name={'A/C'}
@@ -471,7 +605,7 @@ const Control = () => {
                             <label
                               className='label'
                             >
-                              Send a message NOW
+                              Broadcast a message NOW
                             </label>
                             <input
                               type="text"

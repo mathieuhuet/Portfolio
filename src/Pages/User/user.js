@@ -24,6 +24,7 @@ import { CgNotes } from "react-icons/cg";
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 import { MenuItem } from '@mui/material';
+import { printTestPage } from '../../Services/control/printTestPage';
 
 
 const initialState = {
@@ -169,7 +170,12 @@ const User = () => {
     setRefresh(refresh + 1);
   }
 
-    const handleModifyBroadcastTime = async (event) => {
+  const buttonPrintTestPage = async () => {
+    const on = await printTestPage(cookies.accessToken);
+    setRefresh(refresh + 1);
+  }
+
+  const handleModifyBroadcastTime = async (event) => {
     const time = await modifyTimeBroadcast({time: event.target.value}, cookies.accessToken);
     setRefresh(refresh + 1);
   };
@@ -378,6 +384,14 @@ const User = () => {
           style={{marginTop: '1%'}}
         >
           Turn OFF Broadcast
+        </button>
+      </div>
+      <div style={{marginTop: 32}}>
+        <button
+          className='PrintTestPage'
+          onClick={buttonPrintTestPage}
+        >
+          Print Test Page
         </button>
       </div>
       {isMobile &&

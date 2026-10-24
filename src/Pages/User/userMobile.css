@@ -21,7 +21,7 @@
   .DisconnectButton {
     margin-top: 16px;
     margin-bottom: 32px;
-    background-color: #004638;
+    background-color: #d32f2f;
     color: #f6f6f6;
     border: none;
     padding: 3vh;
@@ -101,7 +101,27 @@
   }
   
   .FormikUser {
-    margin-bottom: 8vh;
+    margin-bottom: 16vh;
+  }
+
+  .PrintTestPage {
+    background-color: #82bf00;
+    color: #f6f6f6;
+    border: none;
+    padding: 2vh;
+    border-radius: 10px;
+    font-size: larger;
+  }
+  
+  .PrintTestPage:hover {
+    cursor: pointer;
+    color: #004638;
+    background-color: #d8f537;
+  }
+  
+  .PrintTestPage:active {
+    cursor: pointer;
+    background-color: #004638;
   }
 
 }

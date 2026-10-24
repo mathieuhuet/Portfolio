@@ -122,4 +122,24 @@
     margin-bottom: 2%;
   }
 
+  .PrintTestPage {
+    background-color: #82bf00;
+    color: #f6f6f6;
+    border: none;
+    padding: 2vh;
+    border-radius: 10px;
+    font-size: larger;
+  }
+  
+  .PrintTestPage:hover {
+    cursor: pointer;
+    color: #004638;
+    background-color: #d8f537;
+  }
+  
+  .PrintTestPage:active {
+    cursor: pointer;
+    background-color: #004638;
+  }
+
 }

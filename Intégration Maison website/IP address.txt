@@ -1,0 +1,5 @@
+IP adresse des équipements que je veux intégrer à mon site web
+
+Yamaha AMP : 		192.168.1.27
+Sony TV Bravia : 	192.168.1.13
+Batterie Rover 3 :	192.168.1.15
