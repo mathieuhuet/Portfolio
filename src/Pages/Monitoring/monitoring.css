@@ -101,3 +101,83 @@
   }
 
 }
+
+/* Desktop: compact right column (camera, current values, states) to line up with the graphs */
+@media (min-width: 1200px) {
+
+  .WeatherBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .WeatherBox .CameraBox {
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .WeatherBox .WeatherBoxTemp,
+  .WeatherBox .WeatherBoxHumi {
+    margin-top: 0;
+    padding: 0;
+    font-size: 20px;
+  }
+
+  .WeatherBox .LeftWeatherBox,
+  .WeatherBox .RightWeatherBox {
+    padding: 4px 8px;
+  }
+
+  .WeatherBox .AcState {
+    margin-top: 12px;
+  }
+
+  .WeatherBox .Toggle,
+  .WeatherBox .ToggleNoHoverPointer {
+    margin-top: 0;
+  }
+}
+
+
+/* Desktop: three current-value boxes (Intérieur, Sous-sol, Extérieur) */
+@media (min-width: 1200px) {
+
+  .MonitoringPage .BottomWeatherBox {
+    width: auto;
+    gap: 8px;
+  }
+
+  .MonitoringPage .LeftWeatherBox,
+  .MonitoringPage .MiddleWeatherBox,
+  .MonitoringPage .RightWeatherBox {
+    width: 140px;
+  }
+
+  .MonitoringPage .MiddleWeatherBox {
+    color: #f6f6f6;
+    background-color: #004638;
+    border-radius: 10px;
+    padding: 4px 8px;
+  }
+}
+
+
+/* Desktop: tile colors matching the graphs (Intérieur #82bf00, Sous-sol #004638, Extérieur #d8f537)
+   and current temperature / humidity blocks closer together */
+@media (min-width: 1200px) {
+
+  .MonitoringPage .LeftWeatherBox {
+    color: #f6f6f6;
+    background-color: #82bf00;
+  }
+
+  .MonitoringPage .RightWeatherBox {
+    color: #004638;
+    background-color: #d8f537;
+  }
+
+  .WeatherBox .WeatherBoxHumi {
+    margin-top: -8px;
+  }
+}

@@ -37,8 +37,8 @@ function HumiGraph({ acstate, insideHumi, insideHumi2, outsideHumi, timelabels }
     result.push({
       label: 'Arduino',
       data: insideHumi.slice(2),
-      borderColor: '#004638',
-      backgroundColor: '#004638',
+      borderColor: '#82bf00',
+      backgroundColor: '#82bf00',
       cubicInterpolationMode: 'monotone',
       tension: 0.4,
       order: 1
@@ -46,8 +46,8 @@ function HumiGraph({ acstate, insideHumi, insideHumi2, outsideHumi, timelabels }
     result.push({
       label: 'Extérieur',
       data: outsideHumi.slice(2),
-      borderColor: '#82bf00',
-      backgroundColor: '#82bf00',
+      borderColor: '#d8f537',
+      backgroundColor: '#d8f537',
       cubicInterpolationMode: 'monotone',
       tension: 0.4,
       order: 4
@@ -55,8 +55,8 @@ function HumiGraph({ acstate, insideHumi, insideHumi2, outsideHumi, timelabels }
     result.push({
       label: 'Sous-sol',
       data: insideHumi2.slice(2),
-      borderColor: '#7300bf',
-      backgroundColor: '#7300bf',
+      borderColor: '#004638',
+      backgroundColor: '#004638',
       cubicInterpolationMode: 'monotone',
       tension: 0.4,
       order: 3

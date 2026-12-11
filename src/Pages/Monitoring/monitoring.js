@@ -17,6 +17,7 @@ import { getAutomaticModeData } from '../../Services/read/getAutomaticModeData';
 import MessageInfo from '../../Components/MessageBroadcast/messageInfo';
 import { getMessageBroadcast } from '../../Services/read/getMessageBroadcast';
 import Toggle from '../../Components/Buttons/toggle';
+import CameraSnapshot from '../../Components/Camera/cameraSnapshot';
 
 
 /*
@@ -25,6 +26,15 @@ Monitoring page, you can read the states of the devices and the history of some 
 
 
 
+
+
+
+// Round a reading to one decimal (e.g. 21.37 -> 21.4)
+const formatReading = (value) => {
+  if (value === '' || value === null || value === undefined) return '';
+  const num = Number(value);
+  return isNaN(num) ? value : num.toFixed(1);
+};
 
 
 const Monitoring = (props) => {
@@ -152,7 +162,15 @@ const Monitoring = (props) => {
                     Intérieur
                   </div>
                   <div>
-                    {insideTemp}°C
+                    {formatReading(insideTemp)}°C
+                  </div>
+                </div>
+                <div className='MiddleWeatherBox'>
+                  <div>
+                    Sous-sol
+                  </div>
+                  <div>
+                    {formatReading(insideTemp2)}°C
                   </div>
                 </div>
                 <div className='RightWeatherBox'>
@@ -160,7 +178,7 @@ const Monitoring = (props) => {
                     Extérieur
                   </div>
                   <div>
-                    {outsideTemp}°C
+                    {formatReading(outsideTemp)}°C
                   </div>
                 </div>
               </div>
@@ -175,7 +193,15 @@ const Monitoring = (props) => {
                     Intérieur
                   </div>
                   <div>
-                    {insideHumi}%
+                    {formatReading(insideHumi)}%
+                  </div>
+                </div>
+                <div className='MiddleWeatherBox'>
+                  <div>
+                    Sous-sol
+                  </div>
+                  <div>
+                    {formatReading(insideHumi2)}%
                   </div>
                 </div>
                 <div className='RightWeatherBox'>
@@ -183,7 +209,7 @@ const Monitoring = (props) => {
                     Extérieur
                   </div>
                   <div>
-                    {outsideHumi}%
+                    {formatReading(outsideHumi)}%
                   </div>
                 </div>
               </div>
@@ -216,6 +242,7 @@ const Monitoring = (props) => {
                 />
               </div>
             </div>
+          <CameraSnapshot />
           <div className='TempBox'>
             <div className='OptionSelect'>
               <div className='DateSelect'>
@@ -242,7 +269,7 @@ const Monitoring = (props) => {
                 Intérieur
                 <FormControlLabel control={<Checkbox checked={insideCheck} onChange={handleInsideCheckChange} sx={{color: '#004638', '&.Mui-checked': {color: '#004638'}}} size='large' />} />
                 Extérieur
-                <FormControlLabel control={<Checkbox checked={outsideCheck} onChange={handleOutsideCheckChange} sx={{color: '#82bf00', '&.Mui-checked': {color: '#82bf00'}}} size='large'/>} />
+                <FormControlLabel control={<Checkbox checked={outsideCheck} onChange={handleOutsideCheckChange} sx={{color: '#d8f537', '&.Mui-checked': {color: '#d8f537'}}} size='large'/>} />
               </div>
             </div>
             <TempGraph 
@@ -291,7 +318,7 @@ const Monitoring = (props) => {
                   Intérieur
                   <FormControlLabel control={<Checkbox checked={insideCheck} onChange={handleInsideCheckChange} sx={{color: '#004638', '&.Mui-checked': {color: '#004638'}}} size='large'/>} />
                   Extérieur
-                  <FormControlLabel control={<Checkbox checked={outsideCheck} onChange={handleOutsideCheckChange} sx={{color: '#82bf00', '&.Mui-checked': {color: '#82bf00'}}} size='large'/>} />
+                  <FormControlLabel control={<Checkbox checked={outsideCheck} onChange={handleOutsideCheckChange} sx={{color: '#d8f537', '&.Mui-checked': {color: '#d8f537'}}} size='large'/>} />
                 </div>
               </div>
               <TempGraph 
@@ -310,6 +337,7 @@ const Monitoring = (props) => {
               />
             </div>
             <div className='WeatherBox'>
+              <CameraSnapshot />
               <div className='WeatherBoxTemp'>
                 <div className='TopWeatherBox'>
                   Température Actuelle
@@ -320,7 +348,15 @@ const Monitoring = (props) => {
                       Intérieur
                     </div>
                     <div>
-                      {insideTemp}°C
+                      {formatReading(insideTemp)}°C
+                    </div>
+                  </div>
+                  <div className='MiddleWeatherBox'>
+                    <div>
+                      Sous-sol
+                    </div>
+                    <div>
+                      {formatReading(insideTemp2)}°C
                     </div>
                   </div>
                   <div className='RightWeatherBox'>
@@ -328,7 +364,7 @@ const Monitoring = (props) => {
                       Extérieur
                     </div>
                     <div>
-                      {outsideTemp}°C
+                      {formatReading(outsideTemp)}°C
                     </div>
                   </div>
                 </div>
@@ -343,7 +379,15 @@ const Monitoring = (props) => {
                       Intérieur
                     </div>
                     <div>
-                      {insideHumi}%
+                      {formatReading(insideHumi)}%
+                    </div>
+                  </div>
+                  <div className='MiddleWeatherBox'>
+                    <div>
+                      Sous-sol
+                    </div>
+                    <div>
+                      {formatReading(insideHumi2)}%
                     </div>
                   </div>
                   <div className='RightWeatherBox'>
@@ -351,7 +395,7 @@ const Monitoring = (props) => {
                       Extérieur
                     </div>
                     <div>
-                      {outsideHumi}%
+                      {formatReading(outsideHumi)}%
                     </div>
                   </div>
                 </div>
@@ -371,14 +415,14 @@ const Monitoring = (props) => {
                 </div>
               </div>
               <div style={{display: 'flex', justifyContent: 'center'}}>
-                <div style={{marginTop: 5, width: 'fit-content', justifySelf: 'center'}}>
+                <div style={{width: 'fit-content', justifySelf: 'center'}}>
                   <AutomaticState
                     automaticMode={isAutoOn}
                     lowerThreshold={actualMin}
                     upperThreshold={actualMax}
                   />
                 </div>
-                <div style={{marginTop: 5, width: 'fit-content', justifySelf: 'center'}}>
+                <div style={{width: 'fit-content', justifySelf: 'center'}}>
                   <MessageInfo
                     broadcastEnable={broadcastEnable}
                     broadcastTime={broadcastTime}

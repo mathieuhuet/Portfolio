@@ -32,6 +32,14 @@ import Spinner from '../../Spinner';
 
 
 
+
+// Round a reading to one decimal (e.g. 21.37 -> 21.4)
+const formatReading = (value) => {
+  if (value === '' || value === null || value === undefined) return '';
+  const num = Number(value);
+  return isNaN(num) ? value : num.toFixed(1);
+};
+
 const Control = () => {
   let navigate = useNavigate();
   const isMobile = useMediaQuery({ query: '(max-width: 1200px)' });
@@ -255,13 +263,13 @@ const Control = () => {
                               >
                                 Print a message
                               </label>
-                              <input
-                                type="text"
+                              <textarea
+                                rows={4}
                                 name="messageToSend"
                                 onChange={handleChange}
                                 onBlur={handleBlur}
                                 value={values.messageToSend}
-                                className='messageToSend'
+                                className='messageToSend messageToPrint'
                               />
                               <h6>
                                 {message || ' '}
@@ -288,7 +296,15 @@ const Control = () => {
                       Intérieur
                     </div>
                     <div>
-                      {insideTemp}°C
+                      {formatReading(insideTemp)}°C
+                    </div>
+                  </div>
+                  <div className='MiddleWeatherBox'>
+                    <div>
+                      Sous-sol
+                    </div>
+                    <div>
+                      {formatReading(insideTemp2)}°C
                     </div>
                   </div>
                   <div className='RightWeatherBox'>
@@ -296,7 +312,7 @@ const Control = () => {
                       Extérieur
                     </div>
                     <div>
-                      {outsideTemp}°C
+                      {formatReading(outsideTemp)}°C
                     </div>
                   </div>
                 </div>
@@ -311,7 +327,15 @@ const Control = () => {
                       Intérieur
                     </div>
                     <div>
-                      {insideHumi}%
+                      {formatReading(insideHumi)}%
+                    </div>
+                  </div>
+                  <div className='MiddleWeatherBox'>
+                    <div>
+                      Sous-sol
+                    </div>
+                    <div>
+                      {formatReading(insideHumi2)}%
                     </div>
                   </div>
                   <div className='RightWeatherBox'>
@@ -319,7 +343,7 @@ const Control = () => {
                       Extérieur
                     </div>
                     <div>
-                      {outsideHumi}%
+                      {formatReading(outsideHumi)}%
                     </div>
                   </div>
                 </div>
@@ -412,7 +436,7 @@ const Control = () => {
                   Intérieur
                   <FormControlLabel control={<Checkbox checked={insideCheck} onChange={handleInsideCheckChange} sx={{color: '#004638', '&.Mui-checked': {color: '#004638'}}} size='large' />} />
                   Extérieur
-                  <FormControlLabel control={<Checkbox checked={outsideCheck} onChange={handleOutsideCheckChange} sx={{color: '#82bf00', '&.Mui-checked': {color: '#82bf00'}}} size='large'/>} />
+                  <FormControlLabel control={<Checkbox checked={outsideCheck} onChange={handleOutsideCheckChange} sx={{color: '#d8f537', '&.Mui-checked': {color: '#d8f537'}}} size='large'/>} />
                 </div>
               </div>
               <TempGraph 
@@ -463,7 +487,7 @@ const Control = () => {
                   Intérieur
                   <FormControlLabel control={<Checkbox checked={insideCheck} onChange={handleInsideCheckChange} sx={{color: '#004638', '&.Mui-checked': {color: '#004638'}}} size='large' />} />
                   Extérieur
-                  <FormControlLabel control={<Checkbox checked={outsideCheck} onChange={handleOutsideCheckChange} sx={{color: '#82bf00', '&.Mui-checked': {color: '#82bf00'}}} size='large'/>} />
+                  <FormControlLabel control={<Checkbox checked={outsideCheck} onChange={handleOutsideCheckChange} sx={{color: '#d8f537', '&.Mui-checked': {color: '#d8f537'}}} size='large'/>} />
                 </div>
               </div>
               <TempGraph 
@@ -536,13 +560,13 @@ const Control = () => {
                             >
                               Print a message
                             </label>
-                            <input
-                              type="text"
+                            <textarea
+                              rows={4}
                               name="messageToSend"
                               onChange={handleChange}
                               onBlur={handleBlur}
                               value={values.messageToSend}
-                              className='messageToSend'
+                              className='messageToSend messageToPrint'
                             />
                             <h6>
                               {message || ' '}
@@ -638,7 +662,15 @@ const Control = () => {
                       Intérieur
                     </div>
                     <div>
-                      {insideTemp}°C
+                      {formatReading(insideTemp)}°C
+                    </div>
+                  </div>
+                  <div className='MiddleWeatherBox'>
+                    <div>
+                      Sous-sol
+                    </div>
+                    <div>
+                      {formatReading(insideTemp2)}°C
                     </div>
                   </div>
                   <div className='RightWeatherBox'>
@@ -646,7 +678,7 @@ const Control = () => {
                       Extérieur
                     </div>
                     <div>
-                      {outsideTemp}°C
+                      {formatReading(outsideTemp)}°C
                     </div>
                   </div>
                 </div>
@@ -661,7 +693,15 @@ const Control = () => {
                       Intérieur
                     </div>
                     <div>
-                      {insideHumi}%
+                      {formatReading(insideHumi)}%
+                    </div>
+                  </div>
+                  <div className='MiddleWeatherBox'>
+                    <div>
+                      Sous-sol
+                    </div>
+                    <div>
+                      {formatReading(insideHumi2)}%
                     </div>
                   </div>
                   <div className='RightWeatherBox'>
@@ -669,7 +709,7 @@ const Control = () => {
                       Extérieur
                     </div>
                     <div>
-                      {outsideHumi}%
+                      {formatReading(outsideHumi)}%
                     </div>
                   </div>
                 </div>

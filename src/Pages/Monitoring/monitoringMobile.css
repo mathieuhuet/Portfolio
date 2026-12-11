@@ -109,3 +109,55 @@
   }
 
 }
+
+/* Mobile: three current-value boxes (Intérieur, Sous-sol, Extérieur) */
+@media (max-width: 1200px) {
+
+  .MonitoringPage .BottomWeatherBox {
+    width: auto;
+    gap: 2vw;
+  }
+
+  .MonitoringPage .LeftWeatherBox,
+  .MonitoringPage .MiddleWeatherBox,
+  .MonitoringPage .RightWeatherBox {
+    width: 28vw;
+    font-size: 20px;
+  }
+
+  .MonitoringPage .MiddleWeatherBox {
+    color: #f6f6f6;
+    background-color: #004638;
+    border-radius: 10px;
+    padding: 8px;
+  }
+}
+
+
+/* Mobile: tile colors matching the graphs and current temperature / humidity blocks closer together */
+@media (max-width: 1200px) {
+
+  .MonitoringPage {
+    justify-content: flex-start;
+  }
+
+  .MonitoringPage .LeftWeatherBox {
+    color: #f6f6f6;
+    background-color: #82bf00;
+  }
+
+  .MonitoringPage .RightWeatherBox {
+    color: #004638;
+    background-color: #d8f537;
+  }
+
+  .MonitoringPage .WeatherBoxTemp {
+    margin-top: 16px;
+    padding-bottom: 0;
+  }
+
+  .MonitoringPage .WeatherBoxHumi {
+    margin-top: 0;
+    padding-top: 4px;
+  }
+}

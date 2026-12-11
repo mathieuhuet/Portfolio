@@ -85,6 +85,15 @@
     width: 80vw;
     font-size: medium;
   }
+
+  .messageToPrint {
+    height: auto;
+    min-height: 100px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-family: inherit;
+    resize: vertical;
+  }
   
   h6 {
     color: red;
@@ -119,4 +128,47 @@
     background-color: #d8f537;
   }
   
+}
+
+/* Mobile: current temperature / humidity tiles (Intérieur, Sous-sol, Extérieur),
+   colors matching the graphs, blocks closer together */
+@media (max-width: 1200px) {
+
+  .ControlPage .BottomWeatherBox {
+    width: auto;
+    gap: 2vw;
+  }
+
+  .ControlPage .LeftWeatherBox,
+  .ControlPage .MiddleWeatherBox,
+  .ControlPage .RightWeatherBox {
+    width: 28vw;
+    font-size: 20px;
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  .ControlPage .LeftWeatherBox {
+    color: #f6f6f6;
+    background-color: #82bf00;
+  }
+
+  .ControlPage .MiddleWeatherBox {
+    color: #f6f6f6;
+    background-color: #004638;
+  }
+
+  .ControlPage .RightWeatherBox {
+    color: #004638;
+    background-color: #d8f537;
+  }
+
+  .ControlPage .WeatherBoxTemp {
+    padding-bottom: 0;
+  }
+
+  .ControlPage .WeatherBoxHumi {
+    margin-top: 0;
+    padding-top: 4px;
+  }
 }

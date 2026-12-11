@@ -38,8 +38,8 @@ function TempGraph({ acstate, insideTemp, insideTemp2, outsideTemp, timelabels }
     result.push({
       label: 'Arduino',
       data: insideTemp.slice(2),
-      borderColor: '#004638',
-      backgroundColor: '#004638',
+      borderColor: '#82bf00',
+      backgroundColor: '#82bf00',
       cubicInterpolationMode: 'monotone',
       tension: 0.4,
       order: 1
@@ -48,8 +48,8 @@ function TempGraph({ acstate, insideTemp, insideTemp2, outsideTemp, timelabels }
       label: 'Extérieur',
       drawActiveElementsOnTop: false,
       data: outsideTemp.slice(2),
-      borderColor: '#82bf00',
-      backgroundColor: '#82bf00',
+      borderColor: '#d8f537',
+      backgroundColor: '#d8f537',
       cubicInterpolationMode: 'monotone',
       tension: 0.4,
       order: 4
@@ -58,8 +58,8 @@ function TempGraph({ acstate, insideTemp, insideTemp2, outsideTemp, timelabels }
       label: 'Sous-sol',
       drawActiveElementsOnTop: false,
       data: insideTemp2.slice(2),
-      borderColor: '#7300bf',
-      backgroundColor: '#7300bf',
+      borderColor: '#004638',
+      backgroundColor: '#004638',
       cubicInterpolationMode: 'monotone',
       tension: 0.4,
       order: 3
