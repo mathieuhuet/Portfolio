@@ -1,11 +1,11 @@
 import axios from 'axios';
 import { API } from '../../secret';
 
-export const getAllDataHistory = (numberOfDays) => {
+export const getAllDataHistory = (dateRange) => {
   return new Promise((resolve, reject) => {
     axios.post(
       `${API}/readAllDataHistory/`, 
-      numberOfDays,
+      dateRange,
       {
         headers: {
           "Content-Type": "application/json",

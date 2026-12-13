@@ -1,0 +1,29 @@
+.DateRangeSelect {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.DateRangeField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.DateRangeInput {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 4px 8px;
+  border: 2px solid #004638;
+  border-radius: 6px;
+  background-color: white;
+  color: black;
+  cursor: pointer;
+}
+
+.DateRangeInput:focus {
+  outline: none;
+  border-color: #d8f537;
+}

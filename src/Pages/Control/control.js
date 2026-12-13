@@ -14,15 +14,13 @@ import TempGraph from '../../Components/Graphs/tempGraph';
 import HumiGraph from '../../Components/Graphs/humiGraph';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
 import MessageInfo from '../../Components/MessageBroadcast/messageInfo';
 import { getAllData } from '../../Services/read/getAllData';
 import { broadcastMessageNow } from '../../Services/control/broadcastMessageNow';
 import { getAllDataHistory } from '../../Services/read/getAllDataHistory';
+import DateRangeSelect, { defaultDateRange, getRangeBounds } from '../../Components/DateRange/dateRangeSelect';
 import { useMediaQuery } from 'react-responsive';
 import { useWindowDimensions } from '../../Utilities/windowDimension';
-import { MenuItem } from '@mui/material';
 import AutomaticState from '../../Components/State/automatic';
 import { getAutomaticModeData } from '../../Services/read/getAutomaticModeData';
 import { printMessage } from '../../Services/control/printMessage';
@@ -56,7 +54,7 @@ const Control = () => {
   const [insideHumi2, setInsideHumi2] = useState('');
   const [insideCheck, setInsideCheck] = useState(true);
   const [outsideCheck, setOutsideCheck] = useState(true);
-  const [nbJours, setNbJours] = useState(2);
+  const [dateRange, setDateRange] = useState(defaultDateRange);
   const [actualMin, setactualMin] = useState(0);
   const [actualMax, setactualMax] = useState(0);
   const [isAutoOn, setIsAutoOn] = useState(false);
@@ -76,8 +74,11 @@ const Control = () => {
     const insideHumi2 = [];
     const acstate = [];
 
+    const multiDay = dateRange.startDate !== dateRange.endDate;
     for (let k = 0; k < allData.length; k++) {
-      timeLabels.push(new Date(allData[k].createdAt).toLocaleTimeString("en-GB").slice(0, -3));
+      const date = new Date(allData[k].createdAt);
+      const time = date.toLocaleTimeString("en-GB").slice(0, -3);
+      timeLabels.push(multiDay ? `${date.toLocaleDateString("fr-FR", { day: '2-digit', month: '2-digit' })} ${time}` : time);
       !allData[k].InsideTemp ? insideTemp.push(NaN) : insideTemp.push(allData[k].InsideTemp);
       !allData[k].InsideHumi ? insideHumi.push(NaN) : insideHumi.push(allData[k].InsideHumi);
       !allData[k].InsideTemp2 ? insideTemp2.push(NaN) : insideTemp2.push(allData[k].InsideTemp2);
@@ -99,7 +100,7 @@ const Control = () => {
     }
 
     return result;
-  }, [allData])
+  }, [allData, dateRange])
 
   const handleInsideCheckChange = () => {
     setInsideCheck(!insideCheck);
@@ -109,9 +110,6 @@ const Control = () => {
     setOutsideCheck(!outsideCheck);
   }
 
-  const handleNbJoursChange = (event) => {
-    setNbJours(event.target.value);
-  };
 
   useEffect(() => {
     async function fetchData() {
@@ -129,7 +127,8 @@ const Control = () => {
       } else {
         console.log('problem fetching data');
       }
-      const allDataHistory = await getAllDataHistory({numberOfDays: nbJours});
+      const { start, end } = getRangeBounds(dateRange.startDate, dateRange.endDate);
+      const allDataHistory = await getAllDataHistory({startDate: start.toISOString(), endDate: end.toISOString()});
       if (allDataHistory.data) {
         setAllData(allDataHistory.data);
       } else {
@@ -153,7 +152,7 @@ const Control = () => {
       }
     }
     fetchData();
-  }, [nbJours, refresh]);
+  }, [dateRange, refresh]);
 
   const triggerAC = async () => {
     if (acState === 'OFF') {
@@ -216,16 +215,6 @@ const Control = () => {
           <div className='LeftControl'>
             <div className='Ac'>
               <div className='MobileControl'>
-                <Toggle
-                  name={'A/C'}
-                  state={acState}
-                  trigger={triggerAC}
-                />
-                <Toggle
-                  name={'Light'}
-                  state={lightState}
-                  trigger={triggerOutsideLight}
-                />
                 <div className='Formik'>
                   <Formik
                     initialValues={{ messageToSend: '' }}
@@ -293,7 +282,7 @@ const Control = () => {
                 <div className='BottomWeatherBox'>
                   <div className='LeftWeatherBox'>
                     <div>
-                      Intérieur
+                      Arduino
                     </div>
                     <div>
                       {formatReading(insideTemp)}°C
@@ -324,7 +313,7 @@ const Control = () => {
                 <div className='BottomWeatherBox'>
                   <div className='LeftWeatherBox'>
                     <div>
-                      Intérieur
+                      Arduino
                     </div>
                     <div>
                       {formatReading(insideHumi)}%
@@ -346,6 +335,19 @@ const Control = () => {
                       {formatReading(outsideHumi)}%
                     </div>
                   </div>
+                </div>
+                <div style={{display: 'flex', justifyContent: 'center', marginTop: 16}}>
+                  <Toggle
+                    name={'A/C'}
+                    state={acState}
+                    trigger={triggerAC}
+                  />
+                  <div style={{width: 16}} />
+                  <Toggle
+                    name={'Light'}
+                    state={lightState}
+                    trigger={triggerOutsideLight}
+                  />
                 </div>
                 <div className='Formik' style={{marginTop: 32}}>
                   <Formik
@@ -413,24 +415,11 @@ const Control = () => {
             <div className='LoggedInTempHumi'>
               <div className='OptionSelect'>
                 <div className='DateSelect'>
-                  Données des 
-                    <FormControl variant='standard' sx={{ m: 1, maxWidth: 50}}>
-                      <Select
-                        labelId="demo-simple-select-standard-label"
-                        id="demo-simple-select-standard"
-                        value={nbJours}
-                        onChange={handleNbJoursChange}
-                      >
-                        <MenuItem value={1}>1</MenuItem>
-                        <MenuItem value={2}>2</MenuItem>
-                        <MenuItem value={3}>3</MenuItem>
-                        <MenuItem value={4}>4</MenuItem>
-                        <MenuItem value={5}>5</MenuItem>
-                        <MenuItem value={6}>6</MenuItem>
-                        <MenuItem value={7}>7</MenuItem>
-                      </Select>
-                    </FormControl>
-                  derniers jour(s)
+                  <DateRangeSelect
+                  startDate={dateRange.startDate}
+                  endDate={dateRange.endDate}
+                  onChange={setDateRange}
+                />
                 </div>
                 <div className='ButtonSelect'>
                   Intérieur
@@ -464,24 +453,11 @@ const Control = () => {
             <div className='LoggedInTempHumi'>
               <div className='OptionSelect'>
                 <div className='DateSelect'>
-                  Données des 
-                    <FormControl variant='standard' sx={{ m: 1, maxWidth: 50}}>
-                      <Select
-                        labelId="demo-simple-select-standard-label"
-                        id="demo-simple-select-standard"
-                        value={nbJours}
-                        onChange={handleNbJoursChange}
-                      >
-                        <MenuItem value={1}>1</MenuItem>
-                        <MenuItem value={2}>2</MenuItem>
-                        <MenuItem value={3}>3</MenuItem>
-                        <MenuItem value={4}>4</MenuItem>
-                        <MenuItem value={5}>5</MenuItem>
-                        <MenuItem value={6}>6</MenuItem>
-                        <MenuItem value={7}>7</MenuItem>
-                      </Select>
-                    </FormControl>
-                  derniers jour(s)
+                  <DateRangeSelect
+                  startDate={dateRange.startDate}
+                  endDate={dateRange.endDate}
+                  onChange={setDateRange}
+                />
                 </div>
                 <div className='ButtonSelect'>
                   Intérieur
@@ -581,19 +557,6 @@ const Control = () => {
                   )}
                 </Formik>
               </div>
-              <div style={{display: 'flex'}}>
-                <Toggle
-                  name={'A/C'}
-                  state={acState}
-                  trigger={triggerAC}
-                />
-                <div style={{width: 16}} />
-                <Toggle
-                  name={'Light'}
-                  state={lightState}
-                  trigger={triggerOutsideLight}
-                />
-              </div>
               <div className='Formik'>
                 <Formik
                   initialValues={{ messageToSend: '' }}
@@ -659,7 +622,7 @@ const Control = () => {
                 <div className='BottomWeatherBox'>
                   <div className='LeftWeatherBox'>
                     <div>
-                      Intérieur
+                      Arduino
                     </div>
                     <div>
                       {formatReading(insideTemp)}°C
@@ -690,7 +653,7 @@ const Control = () => {
                 <div className='BottomWeatherBox'>
                   <div className='LeftWeatherBox'>
                     <div>
-                      Intérieur
+                      Arduino
                     </div>
                     <div>
                       {formatReading(insideHumi)}%
@@ -712,6 +675,19 @@ const Control = () => {
                       {formatReading(outsideHumi)}%
                     </div>
                   </div>
+                </div>
+                <div style={{display: 'flex', justifyContent: 'center', marginTop: 16}}>
+                  <Toggle
+                    name={'A/C'}
+                    state={acState}
+                    trigger={triggerAC}
+                  />
+                  <div style={{width: 16}} />
+                  <Toggle
+                    name={'Light'}
+                    state={lightState}
+                    trigger={triggerOutsideLight}
+                  />
                 </div>
               </div>
               <div style={{marginTop: 5}}>

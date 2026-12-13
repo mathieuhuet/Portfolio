@@ -3,15 +3,13 @@ import './monitoringMobile.css';
 import React, {useState, useEffect, useMemo} from 'react';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
 import { getAllData } from '../../Services/read/getAllData';
 import { getAllDataHistory } from '../../Services/read/getAllDataHistory';
+import DateRangeSelect, { defaultDateRange, getRangeBounds } from '../../Components/DateRange/dateRangeSelect';
 import Spinner from '../../Spinner';
 import HumiGraph from '../../Components/Graphs/humiGraph';
 import TempGraph from '../../Components/Graphs/tempGraph';
 import { useMediaQuery } from 'react-responsive';
-import { MenuItem } from '@mui/material';
 import AutomaticState from '../../Components/State/automatic';
 import { getAutomaticModeData } from '../../Services/read/getAutomaticModeData';
 import MessageInfo from '../../Components/MessageBroadcast/messageInfo';
@@ -50,7 +48,7 @@ const Monitoring = (props) => {
   const [lightState, setLightState] = useState('');
   const [insideCheck, setInsideCheck] = useState(true);
   const [outsideCheck, setOutsideCheck] = useState(true);
-  const [nbJours, setNbJours] = useState(2);
+  const [dateRange, setDateRange] = useState(defaultDateRange);
   const [actualMin, setactualMin] = useState(0);
   const [actualMax, setactualMax] = useState(0);
   const [isAutoOn, setIsAutoOn] = useState(false);
@@ -69,8 +67,11 @@ const Monitoring = (props) => {
     const insideHumi2 = [];
     const acstate = [];
 
+    const multiDay = dateRange.startDate !== dateRange.endDate;
     for (let k = 0; k < allData.length; k++) {
-      timeLabels.push(new Date(allData[k].createdAt).toLocaleTimeString("en-GB").slice(0, -3));
+      const date = new Date(allData[k].createdAt);
+      const time = date.toLocaleTimeString("en-GB").slice(0, -3);
+      timeLabels.push(multiDay ? `${date.toLocaleDateString("fr-FR", { day: '2-digit', month: '2-digit' })} ${time}` : time);
       !allData[k].InsideTemp ? insideTemp.push(NaN) : insideTemp.push(allData[k].InsideTemp);
       !allData[k].InsideHumi ? insideHumi.push(NaN) : insideHumi.push(allData[k].InsideHumi);
       !allData[k].InsideTemp2 ? insideTemp2.push(NaN) : insideTemp2.push(allData[k].InsideTemp2);
@@ -92,7 +93,7 @@ const Monitoring = (props) => {
     }
 
     return result;
-  }, [allData])
+  }, [allData, dateRange])
 
 
   const handleInsideCheckChange = () => {
@@ -103,9 +104,6 @@ const Monitoring = (props) => {
     setOutsideCheck(!outsideCheck);
   }
 
-  const handleNbJoursChange = (event) => {
-    setNbJours(event.target.value);
-  };
 
   useEffect(() => {
     async function fetchData() {
@@ -122,7 +120,8 @@ const Monitoring = (props) => {
       } else {
         console.log('problem fetching data');
       }
-      const allDataHistory = await getAllDataHistory({numberOfDays: nbJours});
+      const { start, end } = getRangeBounds(dateRange.startDate, dateRange.endDate);
+      const allDataHistory = await getAllDataHistory({startDate: start.toISOString(), endDate: end.toISOString()});
       if (allDataHistory.data) {
         setAllData(allDataHistory.data);
       } else {
@@ -146,7 +145,7 @@ const Monitoring = (props) => {
       }
     }
     fetchData();
-  }, [nbJours]);
+  }, [dateRange]);
 
   return (
     <div>
@@ -159,7 +158,7 @@ const Monitoring = (props) => {
               <div className='BottomWeatherBox'>
                 <div className='LeftWeatherBox'>
                   <div>
-                    Intérieur
+                    Arduino
                   </div>
                   <div>
                     {formatReading(insideTemp)}°C
@@ -190,7 +189,7 @@ const Monitoring = (props) => {
               <div className='BottomWeatherBox'>
                 <div className='LeftWeatherBox'>
                   <div>
-                    Intérieur
+                    Arduino
                   </div>
                   <div>
                     {formatReading(insideHumi)}%
@@ -227,43 +226,16 @@ const Monitoring = (props) => {
                   trigger={null}
                 />
               </div>
-              <div style={{ width: 'fit-content', justifySelf: 'center'}}>
-                <AutomaticState
-                  automaticMode={isAutoOn}
-                  lowerThreshold={actualMin}
-                  upperThreshold={actualMax}
-                />
-              </div>
-              <div style={{marginTop: 5, width: 'fit-content', justifySelf: 'center'}}>
-                <MessageInfo
-                  broadcastEnable={broadcastEnable}
-                  broadcastTime={broadcastTime}
-                  message={broadcastMessage}
-                />
-              </div>
             </div>
           <CameraSnapshot />
           <div className='TempBox'>
             <div className='OptionSelect'>
               <div className='DateSelect'>
-                Données des 
-                  <FormControl variant='standard' sx={{ m: 1, maxWidth: 50}}>
-                    <Select
-                      labelId="demo-simple-select-standard-label"
-                      id="demo-simple-select-standard"
-                      value={nbJours}
-                      onChange={handleNbJoursChange}
-                    >
-                      <MenuItem value={1}>1</MenuItem>
-                      <MenuItem value={2}>2</MenuItem>
-                      <MenuItem value={3}>3</MenuItem>
-                      <MenuItem value={4}>4</MenuItem>
-                      <MenuItem value={5}>5</MenuItem>
-                      <MenuItem value={6}>6</MenuItem>
-                      <MenuItem value={7}>7</MenuItem>
-                    </Select>
-                  </FormControl>
-                derniers jour(s)
+                <DateRangeSelect
+                  startDate={dateRange.startDate}
+                  endDate={dateRange.endDate}
+                  onChange={setDateRange}
+                />
               </div>
               <div className='ButtonSelect'>
                 Intérieur
@@ -286,8 +258,24 @@ const Monitoring = (props) => {
               outsideHumi={outsideCheck ? graphData.outsideHumi : []}
               timelabels={graphData.timeLabels}
             />
-            <div style={{height: 32}}/>
           </div>
+          <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5}}>
+            <div style={{width: 'fit-content'}}>
+              <AutomaticState
+                automaticMode={isAutoOn}
+                lowerThreshold={actualMin}
+                upperThreshold={actualMax}
+              />
+            </div>
+            <div style={{width: 'fit-content'}}>
+              <MessageInfo
+                broadcastEnable={broadcastEnable}
+                broadcastTime={broadcastTime}
+                message={broadcastMessage}
+              />
+            </div>
+          </div>
+          <div style={{height: 32}}/>
         </div>
       }
       {!isMobile &&
@@ -295,24 +283,11 @@ const Monitoring = (props) => {
             <div className='GraphBox'>
               <div className='OptionSelect'>
                 <div className='DateSelect'>
-                  Données des 
-                    <FormControl variant='standard' sx={{ m: 1, maxWidth: 50}}>
-                      <Select
-                        labelId="demo-simple-select-standard-label"
-                        id="demo-simple-select-standard"
-                        value={nbJours}
-                        onChange={handleNbJoursChange}
-                      >
-                        <MenuItem value={1}>1</MenuItem>
-                        <MenuItem value={2}>2</MenuItem>
-                        <MenuItem value={3}>3</MenuItem>
-                        <MenuItem value={4}>4</MenuItem>
-                        <MenuItem value={5}>5</MenuItem>
-                        <MenuItem value={6}>6</MenuItem>
-                        <MenuItem value={7}>7</MenuItem>
-                      </Select>
-                    </FormControl>
-                  derniers jour(s)
+                  <DateRangeSelect
+                  startDate={dateRange.startDate}
+                  endDate={dateRange.endDate}
+                  onChange={setDateRange}
+                />
                 </div>
                 <div className='ButtonSelect'>
                   Intérieur
@@ -345,7 +320,7 @@ const Monitoring = (props) => {
                 <div className='BottomWeatherBox'>
                   <div className='LeftWeatherBox'>
                     <div>
-                      Intérieur
+                      Arduino
                     </div>
                     <div>
                       {formatReading(insideTemp)}°C
@@ -376,7 +351,7 @@ const Monitoring = (props) => {
                 <div className='BottomWeatherBox'>
                   <div className='LeftWeatherBox'>
                     <div>
-                      Intérieur
+                      Arduino
                     </div>
                     <div>
                       {formatReading(insideHumi)}%
