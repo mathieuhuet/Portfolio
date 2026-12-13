@@ -26,6 +26,9 @@ Expériences : chaque expérience occupe un écran complet.
   Une vidéo s'ajoute avec type: 'video' (ex. un fichier du dossier public : `${process.env.PUBLIC_URL}/MaVideo.mp4`)
   (pour ajouter une image : l'importer en haut du fichier puis l'ajouter au tableau)
 */
+// Couleurs de fond des expériences, en alternance (voir cv.css)
+const SLIDE_THEMES = ['cv-slide-dark', 'cv-slide-green', 'cv-slide-lime'];
+
 const experiences = [
   {
     poste: 'Gestionnaire technique des STI (Systèmes de transport intelligent)',
@@ -37,9 +40,9 @@ const experiences = [
       "Gestion, intégration et mise en service des équipements STI du projet du pont-tunnel Louis-Hippolyte-La Fontaine.",
     ],
     images: [
+      { src: automate, alt: "Armoire d'automates et de borniers" },
       { src: pub('grimard (1).jpg'), alt: 'Salle électrique du projet' },
       { src: pub('grimard (2).jpg'), alt: 'Chantier du pont-tunnel Louis-Hippolyte-La Fontaine' },
-      { src: automate, alt: "Armoire d'automates et de borniers" },
     ],
   },
   {
@@ -71,11 +74,10 @@ const experiences = [
       "Enseignement du DEP en installation et réparation d'équipements de télécommunication.",
     ],
     images: [
-      { src: pub('enseignant (1).jpg'), alt: "Tour d'entraînement de l'école" },
-      { src: pub('enseignant (2).jpg'), alt: "Montée dans la tour d'entraînement" },
       { src: pub('enseignant (3).jpg'), alt: 'Atelier de télécommunication' },
-      { src: pub('enseignant (4).jpg'), alt: "Laboratoire de l'école" },
       { src: pub('enseignant (5).jpg'), alt: 'Local de télécommunication' },
+      { src: pub('enseignant (1).jpg'), alt: "Tour d'entraînement de l'école" },
+      { src: pub('enseignant (4).jpg'), alt: "Laboratoire de l'école" },
     ],
   },
   {
@@ -97,8 +99,8 @@ const experiences = [
       "Développement d'applications de surveillance des données et des logs des équipements de chantier (Python, JavaScript).",
     ],
     images: [
-      { src: pub('mi8 (1).jpg'), alt: 'Panneau à message variable près du tunnel Louis-Hippolyte-La Fontaine' },
       { src: pub('mi8 (2).jpg'), alt: "Véhicules d'Innovation Mi8" },
+      { src: pub('mi8 (1).jpg'), alt: 'Panneau à message variable près du tunnel Louis-Hippolyte-La Fontaine' },
     ],
     route: '/mi8',
   },
@@ -267,7 +269,7 @@ function Mathieu () {
 
       {experiences.map((exp, i) => (
         <section
-          className='cv-slide'
+          className={`cv-slide ${SLIDE_THEMES[i % SLIDE_THEMES.length]}`}
           key={exp.entreprise + exp.date}
           ref={(el) => { slideRefs.current[i] = el; }}
         >

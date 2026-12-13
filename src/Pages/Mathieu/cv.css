@@ -144,6 +144,62 @@
   border-top: 4px solid #d8f537;
 }
 
+/* Fonds des expériences, en alternance : vert foncé, vert, lime.
+   Le fond couvre toute la largeur de l'écran. */
+.cv-slide-dark,
+.cv-slide-green,
+.cv-slide-lime {
+  clip-path: inset(0 -100vmax);
+}
+
+/* Vert foncé : texte clair, accents lime */
+.cv-slide-dark {
+  background-color: #004638;
+  box-shadow: 0 0 0 100vmax #004638;
+  color: #f6f6f6;
+  border-top-color: #82bf00;
+}
+.cv-slide-dark .cv-slide-entreprise,
+.cv-slide-dark .cv-exp-date,
+.cv-slide-dark .individual-link-text::after { color: #d8f537; }
+.cv-slide-dark .cv-inline-link { color: #d8f537; border-bottom-color: #82bf00; }
+.cv-slide-dark .cv-inline-link:hover { color: #f6f6f6; }
+.cv-slide-dark .cv-link:hover { color: #d8f537; }
+.cv-slide-dark .cv-thumb-active { border-color: #d8f537; }
+.cv-slide-dark .cv-slide-button { background-color: #82bf00; color: #004638; }
+.cv-slide-dark .cv-slide-button:hover { background-color: #d8f537; }
+
+/* Vert : texte vert foncé */
+.cv-slide-green {
+  background-color: #82bf00;
+  box-shadow: 0 0 0 100vmax #82bf00;
+  color: #004638;
+}
+.cv-slide-green .cv-slide-entreprise,
+.cv-slide-green .cv-exp-date,
+.cv-slide-green .individual-link-text::after { color: #004638; }
+.cv-slide-green .cv-inline-link { color: #004638; border-bottom-color: #d8f537; }
+.cv-slide-green .cv-inline-link:hover,
+.cv-slide-green .cv-link:hover { color: #004638; text-decoration: underline; }
+.cv-slide-green .cv-thumb-active { border-color: #004638; }
+.cv-slide-green .cv-slide-button:hover { background-color: #d8f537; color: #004638; }
+
+/* Lime : texte vert foncé */
+.cv-slide-lime {
+  background-color: #d8f537;
+  box-shadow: 0 0 0 100vmax #d8f537;
+  color: #004638;
+  border-top-color: #82bf00;
+}
+.cv-slide-lime .cv-slide-entreprise,
+.cv-slide-lime .cv-exp-date,
+.cv-slide-lime .individual-link-text::after { color: #004638; }
+.cv-slide-lime .cv-inline-link { color: #004638; border-bottom-color: #82bf00; }
+.cv-slide-lime .cv-inline-link:hover,
+.cv-slide-lime .cv-link:hover { color: #004638; text-decoration: underline; }
+.cv-slide-lime .cv-thumb-active { border-color: #004638; }
+.cv-slide-lime .cv-slide-button:hover { background-color: #82bf00; color: #004638; }
+
 .cv-slide-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
