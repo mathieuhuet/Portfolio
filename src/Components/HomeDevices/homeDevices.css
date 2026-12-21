@@ -1,0 +1,197 @@
+.HomeDevices {
+  margin: 32px auto 0;
+  width: 100%;
+  max-width: 1100px;
+  color: #004638;
+  box-sizing: border-box;
+  padding: 0 8px;
+}
+
+.HomeDevicesTitle {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.HomeDevicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.HomeDeviceCard {
+  background-color: #f1f4f5;
+  border-top: 5px solid #004638;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.HomeDeviceName {
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.HomeDeviceBadge {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f6f6f6;
+  background-color: #585858;
+  border-radius: 12px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.HomeDeviceOffline {
+  text-align: center;
+  opacity: 0.6;
+}
+
+.HomeDeviceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.HomeDeviceValue {
+  font-weight: 700;
+}
+
+.HomeDeviceVolume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.HomeDeviceButton {
+  min-width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background-color: #004638;
+  color: #f6f6f6;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.HomeDeviceButton:hover:not(:disabled) {
+  background-color: #82bf00;
+}
+
+.HomeDeviceButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.HomeDeviceMute {
+  font-size: 13px;
+  padding: 0 8px;
+}
+
+.HomeDeviceSelect {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 4px 8px;
+  border: 2px solid #004638;
+  border-radius: 6px;
+  background-color: white;
+  color: #004638;
+  max-width: 60%;
+}
+
+.HomeBattery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.HomeBatteryBar {
+  flex: 1;
+  height: 16px;
+  border-radius: 8px;
+  background-color: #d9dfe1;
+  overflow: hidden;
+}
+
+.HomeBatteryFill {
+  height: 100%;
+  border-radius: 8px;
+}
+
+.HomeDeviceSwitches {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+
+.HomeDeviceError {
+  text-align: center;
+  color: #d32f2f;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+
+/* Interrupteur ON / OFF */
+.HomeSwitch {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f6f6f6;
+  background-color: #004638;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px 8px 14px;
+  cursor: pointer;
+}
+
+.HomeSwitch:hover:not(:disabled):not(.HomeSwitchReadOnly) {
+  background-color: #00594a;
+}
+
+.HomeSwitch:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.HomeSwitchReadOnly {
+  cursor: default;
+}
+
+.HomeSwitchState {
+  min-width: 44px;
+  text-align: center;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 14px;
+}
+
+.HomeSwitchON { background-color: #82bf00; }
+.HomeSwitchOFF { background-color: #d32f2f; }
+.HomeSwitchunknown { background-color: #585858; }
+
+/* Dans la carte, l'interrupteur Power ne s'étire pas en hauteur */
+.HomeDeviceCard > .HomeSwitch {
+  flex: none;
+}
+
+.HomeSwitch > span:first-child {
+  white-space: nowrap;
+}

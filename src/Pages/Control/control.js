@@ -4,6 +4,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import User from '../User/user';
 import { useCookies } from "react-cookie";
 import { RiSettings4Line } from "react-icons/ri";
+import { GiRotaryPhone } from "react-icons/gi";
 import { useNavigate } from 'react-router-dom';
 import { turnOffAC } from '../../Services/control/turnOffAC';
 import { turnOnAC } from '../../Services/control/turnOnAC';
@@ -24,7 +25,9 @@ import { useWindowDimensions } from '../../Utilities/windowDimension';
 import AutomaticState from '../../Components/State/automatic';
 import { getAutomaticModeData } from '../../Services/read/getAutomaticModeData';
 import { printMessage } from '../../Services/control/printMessage';
+import { ringPhone } from '../../Services/control/ringPhone';
 import Toggle from '../../Components/Buttons/toggle';
+import HomeDevices from '../../Components/HomeDevices/homeDevices';
 import { Formik } from 'formik';
 import Spinner from '../../Spinner';
 
@@ -62,6 +65,7 @@ const Control = () => {
   const [broadcastTime, setBroadcastTime] = useState(3);
   const [broadcastMessage, setBroadcastMessage] = useState("");
   const [message, setMessage] = useState('');
+  const [phoneState, setPhoneState] = useState('idle'); // idle | ringing | done | error
   
 
   const graphData = useMemo(() => {
@@ -174,6 +178,35 @@ const Control = () => {
     }
   }
 
+  const triggerPhone = async () => {
+    if (phoneState === 'ringing') return;
+    setPhoneState('ringing');
+    try {
+      await ringPhone(cookies.accessToken);
+      setPhoneState('done');
+    } catch (error) {
+      console.log(error);
+      setPhoneState('error');
+    }
+    setTimeout(() => setPhoneState('idle'), 3000);
+  }
+
+  // Couleur du bouton selon l'état (idle = couleur normale du CSS)
+  const phoneColor = { idle: undefined, ringing: '#585858', done: '#82bf00', error: '#d32f2f' }[phoneState];
+
+  const phoneButton = (
+    <button
+      className='UserPageButton'
+      onClick={triggerPhone}
+      disabled={phoneState === 'ringing'}
+      title='Faire sonner le téléphone'
+      aria-label='Faire sonner le téléphone'
+      style={phoneColor ? {backgroundColor: phoneColor} : undefined}
+    >
+      <GiRotaryPhone />
+    </button>
+  );
+
   const handleSendingMessage = async (credentials, setSubmitting) => {
     setMessage('');
     try {
@@ -274,7 +307,9 @@ const Control = () => {
                   </Formik>
                 </div>
               </div>
-              <div style={{height: 32}} />
+              <div className='PhoneButtonRow'>
+                {phoneButton}
+              </div>
               <div className='WeatherBoxTemp'>
                 <div className='TopWeatherBox'>
                   Température Actuelle
@@ -492,6 +527,7 @@ const Control = () => {
                     upperThreshold={actualMax}
                   />
                 </div>
+                {phoneButton}
                 <button
                   className='UserPageButton'
                   onClick={() => navigate('/user')}
@@ -701,6 +737,8 @@ const Control = () => {
           </div>
         </div>
       }
+      <HomeDevices accessToken={cookies.accessToken} />
+      <div style={{height: 32}} />
     </div>
   );
 };

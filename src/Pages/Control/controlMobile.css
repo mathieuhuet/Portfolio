@@ -57,6 +57,18 @@
     color: #004638;
   }  
 
+  /* Bouton du téléphone : centré sur sa propre ligne */
+  .PhoneButtonRow {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .PhoneButtonRow .UserPageButton {
+    margin: 16px 0px;
+    border: none;
+  }
+
   .Loading {
     height: 10vh;
     margin-left: 2vw;
