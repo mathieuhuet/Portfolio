@@ -371,13 +371,12 @@ const Control = () => {
                     </div>
                   </div>
                 </div>
-                <div style={{display: 'flex', justifyContent: 'center', marginTop: 16}}>
+                <div className='ControlToggles'>
                   <Toggle
                     name={'A/C'}
                     state={acState}
                     trigger={triggerAC}
                   />
-                  <div style={{width: 16}} />
                   <Toggle
                     name={'Light'}
                     state={lightState}
